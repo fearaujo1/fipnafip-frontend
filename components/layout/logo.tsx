@@ -3,12 +3,13 @@ import { Repeat2 } from "lucide-react";
 
 type LogoProps = {
     compact?: boolean;
+    href?: string;
 };
 
-export function Logo({ compact = false }: LogoProps) {
+export function Logo({ compact = false, href = "/" }: LogoProps) {
     return (
         <Link
-            href="/"
+            href={href}
             className="flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label="Ir para a página inicial"
         >
