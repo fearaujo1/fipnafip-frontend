@@ -3,7 +3,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import AppLayout from "@/app/(app)/layout";
 import ExplorarPage from "@/app/(app)/explorar/page";
-import InicioPage from "@/app/(app)/inicio/page";
 import MatchesPage from "@/app/(app)/matches/page";
 import MensagensPage from "@/app/(app)/mensagens/page";
 import MeusVeiculosPage from "@/app/(app)/meus-veiculos/page";
@@ -99,7 +98,6 @@ describe("Layout interno", () => {
 
 describe("Páginas internas provisórias", () => {
   it.each([
-    ["Início", InicioPage],
     ["Explorar", ExplorarPage],
     ["Matches", MatchesPage],
     ["Mensagens", MensagensPage],

@@ -295,7 +295,7 @@ export function ReviewStep({
             </Button>
 
             <Button asChild>
-              <Link href="/">Ir para a página inicial</Link>
+              <Link href="/inicio">Ir para o meu painel</Link>
             </Button>
           </div>
         </DialogContent>
