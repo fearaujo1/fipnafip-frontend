@@ -199,8 +199,8 @@ describe("Publicação", () => {
     const modal = screen.getByRole("dialog", { name: "Anúncio pronto!" });
     expect(modal).toHaveTextContent("ainda não foi enviado");
     expect(
-      within(modal).getByRole("link", { name: "Ir para a página inicial" })
-    ).toHaveAttribute("href", "/");
+      within(modal).getByRole("link", { name: "Ir para o meu painel" })
+    ).toHaveAttribute("href", "/inicio");
     await waitFor(() =>
       expect(player.loadAnimation).toHaveBeenCalledWith(
         expect.objectContaining({ loop: false, autoplay: true })
