@@ -1,6 +1,7 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -16,8 +17,24 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export default function CadastroPage() {
+
+  const router = useRouter();
+  const [passwordError, setPasswordError] = useState("");
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    if (formData.get("password") !== formData.get("confirmPassword")) {
+      setPasswordError("As senhas não são iguais.");
+      form.querySelector<HTMLInputElement>("#confirmPassword")?.focus();
+      return;
+    }
+
+    // Futuramente o cadastro será enviado para o backend.
+    router.push("/onboarding");
   }
 
   return (
@@ -103,6 +120,7 @@ export default function CadastroPage() {
                 id="password"
                 name="password"
                 placeholder="Mínimo de 8 caracteres"
+                onChange={() => setPasswordError("")}
                 autoComplete="new-password"
                 minLength={8}
                 required
@@ -119,8 +137,21 @@ export default function CadastroPage() {
                 placeholder="Repita sua senha"
                 autoComplete="new-password"
                 minLength={8}
+                onChange={() => setPasswordError("")}
+                aria-invalid={Boolean(passwordError)}
+                aria-describedby={passwordError ? "password-error" : undefined}
                 required
               />
+
+              {passwordError && (
+                <p
+                  id="password-error"
+                  role="alert"
+                  className="text-sm text-destructive"
+                >
+                  {passwordError}
+                </p>
+              )}
             </div>
 
             <div className="flex items-start gap-3 rounded-lg border border-border bg-muted/40 p-3 sm:col-span-2">
