@@ -2,7 +2,6 @@ import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import AppLayout from "@/app/(app)/layout";
-import PerfilPage from "@/app/(app)/perfil/page";
 import { getPageTitle } from "@/components/app-shell/app-topbar";
 import { appNavigation, isNavItemActive } from "@/components/app-shell/navigation";
 
@@ -88,20 +87,5 @@ describe("Layout interno", () => {
   it("lembra que placa e endereço não são exibidos", () => {
     renderLayout();
     expect(screen.getByText(/placa e seu endereço exato nunca são exibidos/)).toBeInTheDocument();
-  });
-});
-
-describe("Páginas internas provisórias", () => {
-  it.each([
-    ["Meu perfil", PerfilPage],
-  ])("mostra %s como em breve", (title, Page) => {
-    render(<Page />);
-    expect(screen.getByRole("heading", { level: 1, name: title })).toBeInTheDocument();
-    expect(screen.getByText("Em breve")).toBeVisible();
-  });
-
-  it("permite sair pelo perfil", () => {
-    render(<PerfilPage />);
-    expect(screen.getByRole("link", { name: "Sair" })).toHaveAttribute("href", "/");
   });
 });

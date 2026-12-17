@@ -10,6 +10,10 @@ import {
   type Conversation,
 } from "@/components/messages/messages-data";
 import { getStoredOnboarding } from "@/components/onboarding/onboarding-data";
+import {
+  getStoredPreferences,
+  type NotificationType,
+} from "@/components/profile/preferences-data";
 import { mockConversations } from "@/lib/mock/conversations";
 import { mockOpportunities } from "@/lib/mock/opportunities";
 import { notifyStorageChange } from "@/lib/storage-events";
@@ -17,7 +21,7 @@ import { notifyStorageChange } from "@/lib/storage-events";
 /** Só os ids das notificações já lidas. */
 export const NOTIFICATIONS_KEY = "fipnafip:notificacoes";
 
-export type NotificationType = "match" | "mensagem" | "interesse" | "oportunidade";
+export type { NotificationType };
 
 export type AppNotification = {
   /** Estável: a mesma situação gera sempre o mesmo id. */
@@ -150,9 +154,14 @@ export function loadNotifications() {
     (item) => item.status === "novo" && !decisions[item.id]
   );
 
+  // Tipos desligados no perfil não aparecem nem contam no sino.
+  const preferences = getStoredPreferences();
+
   return {
     published: true,
-    notifications: getNotifications(groups, novas, conversations),
+    notifications: getNotifications(groups, novas, conversations).filter(
+      (item) => preferences[item.tipo]
+    ),
     read,
   };
 }
