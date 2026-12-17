@@ -16,6 +16,8 @@ import {
   Trash2,
 } from "lucide-react";
 
+import { clearStoredDecisions } from "@/components/matches/matches-data";
+import { clearStoredConversations } from "@/components/messages/messages-data";
 import {
   getListingStatus,
   setListingPaused,
@@ -82,7 +84,10 @@ function MyVehiclesContent() {
   }
 
   function deleteListing() {
+    // Matches e conversas dependem do anúncio.
     clearStoredOnboarding();
+    clearStoredDecisions();
+    clearStoredConversations();
     setStored(getStoredOnboarding());
   }
 
@@ -269,8 +274,8 @@ function VehicleCard({ stored, status, onPause, onResume, onDelete }: VehicleCar
         <DialogContent>
           <DialogTitle>Excluir anúncio?</DialogTitle>
           <DialogDescription>
-            Os dados de {listing.nome || "seu veículo"} serão apagados deste dispositivo.
-            Essa ação não pode ser desfeita.
+            Os dados de {listing.nome || "seu veículo"}, seus matches e suas mensagens serão
+            apagados deste dispositivo. Essa ação não pode ser desfeita.
           </DialogDescription>
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Button variant="outline" onClick={() => setConfirmingDelete(false)}>

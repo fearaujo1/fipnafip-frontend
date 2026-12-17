@@ -34,6 +34,7 @@ import {
   type StoredOnboarding,
 } from "@/components/onboarding/onboarding-data";
 import { getMatchGroups, getStoredDecisions } from "@/components/matches/matches-data";
+import { getConversations, getStoredConversations } from "@/components/messages/messages-data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { mockConversations } from "@/lib/mock/conversations";
@@ -83,10 +84,9 @@ function DashboardContent() {
   const opportunities = getCompatibleOpportunities(stored.data, mockOpportunities).filter(
     (item) => decisions[item.id] !== "recusado"
   );
-  const stats = getDashboardStats(
-    getMatchGroups(stored, mockOpportunities, decisions),
-    mockConversations
-  );
+  const groups = getMatchGroups(stored, mockOpportunities, decisions);
+  const conversations = getConversations(groups.matches, mockConversations, getStoredConversations());
+  const stats = getDashboardStats(groups, conversations);
 
   return (
     <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6">

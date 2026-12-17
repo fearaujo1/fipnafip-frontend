@@ -154,7 +154,7 @@ describe("Página Matches", () => {
 
     const matches = group(/^Matches/);
     expect(within(matches).getByText(/Volkswagen Polo/)).toBeVisible();
-    expect(within(matches).getByRole("link", { name: "Conversar" })).toHaveAttribute("href", "/mensagens");
+    expect(within(matches).getByRole("link", { name: "Conversar" })).toHaveAttribute("href", "/mensagens/op-1");
     expect(within(group(/^Têm interesse em você/)).getByText(/Ninguém novo/)).toBeVisible();
     expect(stored()).toEqual({ "op-1": "interessado" });
 
@@ -226,7 +226,7 @@ describe("Interesse na página de detalhes", () => {
     expect(section.getByRole("status")).toHaveTextContent(/já demonstrou interesse/);
     await user.click(section.getByRole("button", { name: "Tenho interesse no Volkswagen Polo" }));
     expect(section.getByRole("status")).toHaveTextContent(/^É um match!/);
-    expect(section.getByRole("link", { name: "Conversar" })).toHaveAttribute("href", "/mensagens");
+    expect(section.getByRole("link", { name: "Conversar" })).toHaveAttribute("href", "/mensagens/op-1");
   });
 
   it("recusar e desfazer", async () => {

@@ -13,7 +13,8 @@ import {
 } from "@/components/dashboard/dashboard-data";
 import { getMatchGroups } from "@/components/matches/matches-data";
 import { formatKm, initialData, type OnboardingData } from "@/components/onboarding/onboarding-data";
-import { countUnreadMessages, mockConversations } from "@/lib/mock/conversations";
+import { countUnread, getConversations } from "@/components/messages/messages-data";
+import { mockConversations } from "@/lib/mock/conversations";
 import { mockOpportunities } from "@/lib/mock/opportunities";
 
 import { STORAGE_KEY, validData } from "./onboarding-helpers";
@@ -130,20 +131,25 @@ describe("getDashboardStats", () => {
   it("conta matches, interesses recebidos e mensagens não lidas", () => {
     const stored = { currentStep: 7, published: true, paused: false, data: owner };
     const groups = getMatchGroups(stored, mockOpportunities, {});
-    expect(getDashboardStats(groups, mockConversations)).toEqual({
+    const conversationsOf = (matches: typeof groups.matches) =>
+      getConversations(matches, mockConversations, {});
+
+    // Sem match, não há conversa e nem mensagem não lida.
+    expect(getDashboardStats(groups, conversationsOf(groups.matches))).toEqual({
       matches: 0,
       interessesRecebidos: 1,
-      mensagensNaoLidas: 2,
+      mensagensNaoLidas: 0,
     });
 
-    // Responder ao interesse recebido gera um match.
+    // Responder ao interesse recebido gera um match e libera as mensagens.
     const [received] = groups.recebidos;
     const afterMatch = getMatchGroups(stored, mockOpportunities, { [received.id]: "interessado" });
-    expect(getDashboardStats(afterMatch, mockConversations)).toMatchObject({
+    expect(getDashboardStats(afterMatch, conversationsOf(afterMatch.matches))).toEqual({
       matches: 1,
       interessesRecebidos: 0,
+      mensagensNaoLidas: 2,
     });
-    expect(countUnreadMessages([])).toBe(0);
+    expect(countUnread([])).toBe(0);
   });
 });
 
@@ -182,7 +188,7 @@ describe("Dashboard /inicio", () => {
 
     expect(screen.getByRole("link", { name: "Matches: 0" })).toHaveAttribute("href", "/matches");
     expect(screen.getByRole("link", { name: "Interesses recebidos: 1" })).toHaveAttribute("href", "/matches");
-    expect(screen.getByRole("link", { name: "Mensagens não lidas: 2" })).toHaveAttribute("href", "/mensagens");
+    expect(screen.getByRole("link", { name: "Mensagens não lidas: 0" })).toHaveAttribute("href", "/mensagens");
 
     const listing = within(screen.getByRole("region", { name: "Seu anúncio" }));
     expect(listing.getByText("Honda Civic")).toBeVisible();

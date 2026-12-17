@@ -63,7 +63,7 @@ export function InterestActions({
 
         {match && (
           <Button asChild>
-            <Link href="/mensagens">
+            <Link href={`/mensagens/${opportunity.id}`}>
               <MessageCircle aria-hidden="true" />
               Conversar
             </Link>
