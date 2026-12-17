@@ -2,7 +2,6 @@ import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import AppLayout from "@/app/(app)/layout";
-import NotificacoesPage from "@/app/(app)/notificacoes/page";
 import PerfilPage from "@/app/(app)/perfil/page";
 import { getPageTitle } from "@/components/app-shell/app-topbar";
 import { appNavigation, isNavItemActive } from "@/components/app-shell/navigation";
@@ -94,7 +93,6 @@ describe("Layout interno", () => {
 
 describe("Páginas internas provisórias", () => {
   it.each([
-    ["Notificações", NotificacoesPage],
     ["Meu perfil", PerfilPage],
   ])("mostra %s como em breve", (title, Page) => {
     render(<Page />);

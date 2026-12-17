@@ -26,6 +26,8 @@ export type MockOpportunity = {
   distanciaKm: number;
   compatibilidade: number;
   status: OpportunityStatus;
+  /** Quando o anúncio foi publicado ou demonstrou interesse em você (ISO 8601). */
+  atualizadaEm: string;
 };
 
 export const mockOpportunities: MockOpportunity[] = [
@@ -35,6 +37,7 @@ export const mockOpportunities: MockOpportunity[] = [
     distanciaKm: 12,
     compatibilidade: 94,
     status: "interesse_recebido",
+    atualizadaEm: "2026-12-16T18:30:00-03:00",
   },
   {
     id: "op-2",
@@ -42,6 +45,7 @@ export const mockOpportunities: MockOpportunity[] = [
     distanciaKm: 34,
     compatibilidade: 89,
     status: "novo",
+    atualizadaEm: "2026-12-17T08:15:00-03:00",
   },
   {
     id: "op-3",
@@ -49,6 +53,7 @@ export const mockOpportunities: MockOpportunity[] = [
     distanciaKm: 21,
     compatibilidade: 86,
     status: "novo",
+    atualizadaEm: "2026-12-16T11:20:00-03:00",
   },
   {
     id: "op-4",
@@ -56,6 +61,7 @@ export const mockOpportunities: MockOpportunity[] = [
     distanciaKm: 9,
     compatibilidade: 81,
     status: "visto",
+    atualizadaEm: "2026-12-12T09:00:00-03:00",
   },
   {
     id: "op-5",
@@ -63,6 +69,7 @@ export const mockOpportunities: MockOpportunity[] = [
     distanciaKm: 28,
     compatibilidade: 78,
     status: "novo",
+    atualizadaEm: "2026-12-15T16:45:00-03:00",
   },
   {
     id: "op-6",
@@ -70,6 +77,7 @@ export const mockOpportunities: MockOpportunity[] = [
     distanciaKm: 47,
     compatibilidade: 74,
     status: "interesse_recebido",
+    atualizadaEm: "2026-12-15T09:50:00-03:00",
   },
   {
     id: "op-7",
@@ -77,6 +85,7 @@ export const mockOpportunities: MockOpportunity[] = [
     distanciaKm: 16,
     compatibilidade: 72,
     status: "novo",
+    atualizadaEm: "2026-12-14T20:10:00-03:00",
   },
   {
     id: "op-8",
@@ -84,6 +93,7 @@ export const mockOpportunities: MockOpportunity[] = [
     distanciaKm: 39,
     compatibilidade: 69,
     status: "visto",
+    atualizadaEm: "2026-12-10T14:00:00-03:00",
   },
   {
     id: "op-9",
@@ -91,6 +101,7 @@ export const mockOpportunities: MockOpportunity[] = [
     distanciaKm: 22,
     compatibilidade: 65,
     status: "novo",
+    atualizadaEm: "2026-12-13T07:30:00-03:00",
   },
   {
     id: "op-10",
@@ -98,5 +109,6 @@ export const mockOpportunities: MockOpportunity[] = [
     distanciaKm: 58,
     compatibilidade: 61,
     status: "novo",
+    atualizadaEm: "2026-12-11T19:05:00-03:00",
   },
 ];

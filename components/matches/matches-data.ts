@@ -6,6 +6,7 @@ import {
 } from "@/components/dashboard/dashboard-data";
 import type { StoredOnboarding } from "@/components/onboarding/onboarding-data";
 import type { MockOpportunity } from "@/lib/mock/opportunities";
+import { notifyStorageChange } from "@/lib/storage-events";
 
 /** Só ids e decisões: nada de dados pessoais ou imagens. */
 export const INTERESTS_KEY = "fipnafip:interesses";
@@ -43,11 +44,13 @@ export function saveDecision(id: string, decision: Decision | null): Decisions {
   if (decision) next[id] = decision;
   else delete next[id];
   window.localStorage.setItem(INTERESTS_KEY, JSON.stringify(next));
+  notifyStorageChange();
   return next;
 }
 
 export function clearStoredDecisions() {
   window.localStorage.removeItem(INTERESTS_KEY);
+  notifyStorageChange();
 }
 
 /** Há match quando os dois lados demonstraram interesse. */

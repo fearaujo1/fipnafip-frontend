@@ -18,6 +18,7 @@ import {
 
 import { clearStoredDecisions } from "@/components/matches/matches-data";
 import { clearStoredConversations } from "@/components/messages/messages-data";
+import { clearStoredNotifications } from "@/components/notifications/notifications-data";
 import {
   getListingStatus,
   setListingPaused,
@@ -88,6 +89,7 @@ function MyVehiclesContent() {
     clearStoredOnboarding();
     clearStoredDecisions();
     clearStoredConversations();
+    clearStoredNotifications();
     setStored(getStoredOnboarding());
   }
 

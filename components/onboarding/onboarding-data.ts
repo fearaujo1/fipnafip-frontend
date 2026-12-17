@@ -1,3 +1,5 @@
+import { notifyStorageChange } from "@/lib/storage-events";
+
 export const STORAGE_KEY = "fipnafip:onboarding";
 
 export const LAST_STEP = 7;
@@ -227,10 +229,12 @@ export function saveStoredOnboarding(stored: StoredOnboarding) {
       data: stored.data,
     })
   );
+  notifyStorageChange();
 }
 
 export function clearStoredOnboarding() {
   window.localStorage.removeItem(STORAGE_KEY);
+  notifyStorageChange();
 }
 
 function normalize(value: string) {
