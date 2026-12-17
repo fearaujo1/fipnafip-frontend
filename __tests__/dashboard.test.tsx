@@ -11,6 +11,7 @@ import {
   isWithinDistance,
   isWithinLimits,
 } from "@/components/dashboard/dashboard-data";
+import { getMatchGroups } from "@/components/matches/matches-data";
 import { formatKm, initialData, type OnboardingData } from "@/components/onboarding/onboarding-data";
 import { countUnreadMessages, mockConversations } from "@/lib/mock/conversations";
 import { mockOpportunities } from "@/lib/mock/opportunities";
@@ -126,12 +127,21 @@ describe("getCompatibleOpportunities", () => {
 });
 
 describe("getDashboardStats", () => {
-  it("conta novos matches, interesses e mensagens não lidas", () => {
-    const opportunities = getCompatibleOpportunities(owner, mockOpportunities);
-    expect(getDashboardStats(opportunities, mockConversations)).toEqual({
-      novosMatches: 2,
+  it("conta matches, interesses recebidos e mensagens não lidas", () => {
+    const stored = { currentStep: 7, published: true, paused: false, data: owner };
+    const groups = getMatchGroups(stored, mockOpportunities, {});
+    expect(getDashboardStats(groups, mockConversations)).toEqual({
+      matches: 0,
       interessesRecebidos: 1,
       mensagensNaoLidas: 2,
+    });
+
+    // Responder ao interesse recebido gera um match.
+    const [received] = groups.recebidos;
+    const afterMatch = getMatchGroups(stored, mockOpportunities, { [received.id]: "interessado" });
+    expect(getDashboardStats(afterMatch, mockConversations)).toMatchObject({
+      matches: 1,
+      interessesRecebidos: 0,
     });
     expect(countUnreadMessages([])).toBe(0);
   });
@@ -170,7 +180,7 @@ describe("Dashboard /inicio", () => {
     seedDashboard(true);
     render(<InicioPage />);
 
-    expect(screen.getByRole("link", { name: "Novos matches: 2" })).toHaveAttribute("href", "/matches");
+    expect(screen.getByRole("link", { name: "Matches: 0" })).toHaveAttribute("href", "/matches");
     expect(screen.getByRole("link", { name: "Interesses recebidos: 1" })).toHaveAttribute("href", "/matches");
     expect(screen.getByRole("link", { name: "Mensagens não lidas: 2" })).toHaveAttribute("href", "/mensagens");
 
@@ -203,7 +213,7 @@ describe("Dashboard /inicio", () => {
     render(<InicioPage />);
     expect(screen.getByText("Nenhuma oportunidade por enquanto")).toBeVisible();
     expect(screen.getByRole("link", { name: "Ajustar valores" })).toHaveAttribute("href", "/onboarding");
-    expect(screen.getByRole("link", { name: "Novos matches: 0" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Matches: 0" })).toBeVisible();
   });
 
   it("lembra que a FIPE é só referência", () => {

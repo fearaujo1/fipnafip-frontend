@@ -25,6 +25,8 @@ import {
   getStoredOnboarding,
   transmissions,
 } from "@/components/onboarding/onboarding-data";
+import { InterestActions } from "@/components/matches/interest-actions";
+import { getStoredDecisions, saveDecision } from "@/components/matches/matches-data";
 import { getCompatibility } from "@/components/vehicle-details/vehicle-details-data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -50,9 +52,18 @@ export function VehicleDetails({ opportunity }: { opportunity: MockOpportunity }
   return (
     <article className="mx-auto grid max-w-5xl gap-6">
       <Button variant="ghost" size="sm" className="w-fit" asChild>
-        <Link href="/inicio">
+        <Link
+          href="/inicio"
+          onClick={(event) => {
+            // Volta para onde a pessoa estava (painel, Explorar ou Matches).
+            if (window.history.length > 1) {
+              event.preventDefault();
+              window.history.back();
+            }
+          }}
+        >
           <ArrowLeft aria-hidden="true" />
-          Voltar ao início
+          Voltar
         </Link>
       </Button>
 
@@ -125,16 +136,7 @@ export function VehicleDetails({ opportunity }: { opportunity: MockOpportunity }
 
           <CompatibilitySection opportunity={opportunity} />
 
-          <section aria-labelledby="interesse" className="rounded-xl border bg-card p-4">
-            <h2 id="interesse" className="flex items-center gap-2 font-semibold">
-              <HeartHandshake className="size-5 text-primary" aria-hidden="true" />
-              Gostou da troca?
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Em breve você poderá demonstrar interesse por aqui. A conversa é liberada quando
-              o interesse for dos dois lados.
-            </p>
-          </section>
+          <InterestSection opportunity={opportunity} />
 
           <p className="flex items-start gap-2 text-xs text-muted-foreground">
             <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
@@ -224,5 +226,51 @@ function CompatibilityContent({ opportunity }: { opportunity: MockOpportunity })
         ))}
       </ul>
     </section>
+  );
+}
+
+function InterestSection({ opportunity }: { opportunity: MockOpportunity }) {
+  const isClient = useSyncExternalStore(
+    subscribeToClient,
+    () => true,
+    () => false
+  );
+
+  return (
+    <section aria-labelledby="interesse" className="rounded-xl border bg-card p-4">
+      <h2 id="interesse" className="flex items-center gap-2 font-semibold">
+        <HeartHandshake className="size-5 text-primary" aria-hidden="true" />
+        Gostou da troca?
+      </h2>
+      {isClient ? (
+        <InterestContent opportunity={opportunity} />
+      ) : (
+        <div className="mt-3 h-16 animate-pulse rounded-lg bg-muted" aria-busy="true" />
+      )}
+    </section>
+  );
+}
+
+function InterestContent({ opportunity }: { opportunity: MockOpportunity }) {
+  const [stored] = useState(getStoredOnboarding);
+  const [decisions, setDecisions] = useState(getStoredDecisions);
+
+  // Sem anúncio publicado, não há com o que propor a troca.
+  if (!stored.published) {
+    return (
+      <p className="mt-1 text-sm text-muted-foreground">
+        Publique seu anúncio para demonstrar interesse nesta troca.
+      </p>
+    );
+  }
+
+  return (
+    <InterestActions
+      className="mt-1"
+      showMessage
+      opportunity={opportunity}
+      decision={decisions[opportunity.id]}
+      onDecide={(decision) => setDecisions(saveDecision(opportunity.id, decision))}
+    />
   );
 }

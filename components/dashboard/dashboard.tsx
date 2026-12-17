@@ -33,6 +33,7 @@ import {
   getStoredOnboarding,
   type StoredOnboarding,
 } from "@/components/onboarding/onboarding-data";
+import { getMatchGroups, getStoredDecisions } from "@/components/matches/matches-data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { mockConversations } from "@/lib/mock/conversations";
@@ -72,13 +73,20 @@ export function Dashboard() {
 
 function DashboardContent() {
   const [stored] = useState<StoredOnboarding>(getStoredOnboarding);
+  const [decisions] = useState(getStoredDecisions);
 
   if (!stored.published) {
     return <PublishPrompt hasDraft={stored.currentStep > 1} />;
   }
 
-  const opportunities = getCompatibleOpportunities(stored.data, mockOpportunities);
-  const stats = getDashboardStats(opportunities, mockConversations);
+  // Trocas recusadas saem do painel.
+  const opportunities = getCompatibleOpportunities(stored.data, mockOpportunities).filter(
+    (item) => decisions[item.id] !== "recusado"
+  );
+  const stats = getDashboardStats(
+    getMatchGroups(stored, mockOpportunities, decisions),
+    mockConversations
+  );
 
   return (
     <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6">
@@ -91,8 +99,8 @@ function DashboardContent() {
 
       <section aria-label="Resumo" className="grid grid-cols-3 gap-2 sm:gap-4">
         <StatCard
-          label="Novos matches"
-          value={stats.novosMatches}
+          label="Matches"
+          value={stats.matches}
           href="/matches"
           icon={HeartHandshake}
         />
