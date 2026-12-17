@@ -99,7 +99,16 @@ export const initialData: OnboardingData = {
 export type StoredOnboarding = {
   currentStep: number;
   published: boolean;
+  /** Anúncio publicado, mas escondido de outras pessoas. */
+  paused: boolean;
   data: OnboardingData;
+};
+
+const emptyOnboarding: StoredOnboarding = {
+  currentStep: 1,
+  published: false,
+  paused: false,
+  data: initialData,
 };
 
 export type UpdateField = <K extends keyof OnboardingData>(
@@ -183,15 +192,11 @@ function cleanStoredData(stored: unknown): OnboardingData {
 }
 
 export function getStoredOnboarding(): StoredOnboarding {
-  if (typeof window === "undefined") {
-    return { currentStep: 1, published: false, data: initialData };
-  }
+  if (typeof window === "undefined") return emptyOnboarding;
 
   const storedData = window.localStorage.getItem(STORAGE_KEY);
 
-  if (!storedData) {
-    return { currentStep: 1, published: false, data: initialData };
-  }
+  if (!storedData) return emptyOnboarding;
 
   try {
     const parsed = JSON.parse(storedData);
@@ -201,13 +206,31 @@ export function getStoredOnboarding(): StoredOnboarding {
       currentStep:
         Number.isInteger(step) && step >= 1 && step <= LAST_STEP ? step : 1,
       published: parsed.published === true,
+      // Só um anúncio publicado pode estar pausado.
+      paused: parsed.published === true && parsed.paused === true,
       data: cleanStoredData(parsed.data),
     };
   } catch {
     window.localStorage.removeItem(STORAGE_KEY);
 
-    return { currentStep: 1, published: false, data: initialData };
+    return emptyOnboarding;
   }
+}
+
+export function saveStoredOnboarding(stored: StoredOnboarding) {
+  window.localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({
+      currentStep: stored.currentStep,
+      published: stored.published,
+      paused: stored.published && stored.paused,
+      data: stored.data,
+    })
+  );
+}
+
+export function clearStoredOnboarding() {
+  window.localStorage.removeItem(STORAGE_KEY);
 }
 
 function normalize(value: string) {

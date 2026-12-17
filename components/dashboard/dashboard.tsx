@@ -7,6 +7,7 @@ import {
   BadgeCheck,
   Car,
   ChevronRight,
+  EyeOff,
   FileSearch,
   HeartHandshake,
   Info,
@@ -189,8 +190,17 @@ function MyListingCard({ stored }: { stored: StoredOnboarding }) {
             <p className="font-semibold break-words">{listing.nome || "Veículo sem nome"}</p>
             {details && <p className="text-sm text-muted-foreground">{details}</p>}
           </div>
-          <Badge className="shrink-0">Publicado</Badge>
+          <Badge variant={stored.paused ? "outline" : "default"} className="shrink-0">
+            {stored.paused ? "Pausado" : "Publicado"}
+          </Badge>
         </div>
+
+        {stored.paused && (
+          <p className="flex items-start gap-2 rounded-lg bg-primary-light p-3 text-xs text-primary-hover">
+            <EyeOff className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            Seu anúncio está pausado e não aparece para outras pessoas.
+          </p>
+        )}
 
         {listing.local && (
           <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
