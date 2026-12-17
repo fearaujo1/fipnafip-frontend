@@ -290,7 +290,7 @@ function OpportunitiesSection({ opportunities }: { opportunities: CompatibleOppo
   );
 }
 
-const statusLabels: Record<CompatibleOpportunity["status"], string | null> = {
+export const statusLabels: Record<CompatibleOpportunity["status"], string | null> = {
   novo: "Novo",
   interesse_recebido: "Tem interesse em você",
   visto: null,
@@ -301,38 +301,43 @@ function OpportunityItem({ opportunity }: { opportunity: CompatibleOpportunity }
   const status = statusLabels[opportunity.status];
 
   return (
-    <li className="flex gap-3 p-4">
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-        <Car className="size-6" aria-hidden="true" />
-      </span>
+    <li>
+      <Link
+        href={`/veiculos/${opportunity.id}`}
+        className="flex gap-3 p-4 transition-colors hover:bg-primary-light/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset"
+      >
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+          <Car className="size-6" aria-hidden="true" />
+        </span>
 
-      <div className="grid min-w-0 flex-1 gap-1.5">
-        <p className="font-medium break-words">
-          {vehicle.marca} {vehicle.modelo}{" "}
-          <span className="font-normal text-muted-foreground">{vehicle.versao}</span>
-        </p>
-        <p className="text-sm font-medium">FIPE {formatCurrency(String(vehicle.valorFipe))}</p>
-        <p className="text-xs text-muted-foreground">
-          {vehicle.ano} · {formatKm(vehicle.quilometragem)} · {opportunity.distanciaKm} km de você
-        </p>
-        <div className="flex flex-wrap gap-1.5">
-          <DifferenceBadge diferenca={opportunity.diferenca} />
-          {opportunity.desejado && (
-            <Badge variant="secondary">
-              <Sparkles aria-hidden="true" />
-              Você procura este modelo
-            </Badge>
-          )}
-          {status && (
-            <Badge variant={opportunity.status === "novo" ? "default" : "outline"}>{status}</Badge>
-          )}
+        <div className="grid min-w-0 flex-1 gap-1.5">
+          <p className="font-medium break-words">
+            {vehicle.marca} {vehicle.modelo}{" "}
+            <span className="font-normal text-muted-foreground">{vehicle.versao}</span>
+          </p>
+          <p className="text-sm font-medium">FIPE {formatCurrency(String(vehicle.valorFipe))}</p>
+          <p className="text-xs text-muted-foreground">
+            {vehicle.ano} · {formatKm(vehicle.quilometragem)} · {opportunity.distanciaKm} km de você
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            <DifferenceBadge diferenca={opportunity.diferenca} />
+            {opportunity.desejado && (
+              <Badge variant="secondary">
+                <Sparkles aria-hidden="true" />
+                Você procura este modelo
+              </Badge>
+            )}
+            {status && (
+              <Badge variant={opportunity.status === "novo" ? "default" : "outline"}>{status}</Badge>
+            )}
+          </div>
         </div>
-      </div>
 
-      <div className="shrink-0 text-right">
-        <p className="text-lg font-bold text-primary tabular-nums">{opportunity.compatibilidade}%</p>
-        <p className="text-[11px] text-muted-foreground">compatível</p>
-      </div>
+        <div className="shrink-0 text-right">
+          <p className="text-lg font-bold text-primary tabular-nums">{opportunity.compatibilidade}%</p>
+          <p className="text-[11px] text-muted-foreground">compatível</p>
+        </div>
+      </Link>
     </li>
   );
 }
@@ -343,7 +348,7 @@ export function describeDifference(diferenca: TradeDifference) {
   return diferenca.tipo === "receber" ? `Você recebe ${valor}` : `Você paga ${valor}`;
 }
 
-function DifferenceBadge({ diferenca }: { diferenca: TradeDifference }) {
+export function DifferenceBadge({ diferenca }: { diferenca: TradeDifference }) {
   return (
     <span
       className={cn(

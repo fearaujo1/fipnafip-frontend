@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 const extraTitles: Record<string, string> = {
   "/notificacoes": "Notificações",
   "/perfil": "Meu perfil",
+  "/veiculos": "Detalhes do veículo",
 };
 
 export function getPageTitle(pathname: string | null) {
