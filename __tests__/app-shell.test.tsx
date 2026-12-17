@@ -2,7 +2,6 @@ import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import AppLayout from "@/app/(app)/layout";
-import ExplorarPage from "@/app/(app)/explorar/page";
 import MatchesPage from "@/app/(app)/matches/page";
 import MensagensPage from "@/app/(app)/mensagens/page";
 import NotificacoesPage from "@/app/(app)/notificacoes/page";
@@ -97,7 +96,6 @@ describe("Layout interno", () => {
 
 describe("Páginas internas provisórias", () => {
   it.each([
-    ["Explorar", ExplorarPage],
     ["Matches", MatchesPage],
     ["Mensagens", MensagensPage],
     ["Notificações", NotificacoesPage],
