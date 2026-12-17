@@ -5,7 +5,6 @@ import AppLayout from "@/app/(app)/layout";
 import ExplorarPage from "@/app/(app)/explorar/page";
 import MatchesPage from "@/app/(app)/matches/page";
 import MensagensPage from "@/app/(app)/mensagens/page";
-import MeusVeiculosPage from "@/app/(app)/meus-veiculos/page";
 import NotificacoesPage from "@/app/(app)/notificacoes/page";
 import PerfilPage from "@/app/(app)/perfil/page";
 import { getPageTitle } from "@/components/app-shell/app-topbar";
@@ -101,7 +100,6 @@ describe("Páginas internas provisórias", () => {
     ["Explorar", ExplorarPage],
     ["Matches", MatchesPage],
     ["Mensagens", MensagensPage],
-    ["Meus veículos", MeusVeiculosPage],
     ["Notificações", NotificacoesPage],
     ["Meu perfil", PerfilPage],
   ])("mostra %s como em breve", (title, Page) => {
