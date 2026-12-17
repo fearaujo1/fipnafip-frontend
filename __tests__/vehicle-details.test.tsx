@@ -137,7 +137,7 @@ describe("Página de detalhes do veículo", () => {
     }
     expect(screen.getByText(/Único dono, todas as revisões/)).toBeVisible();
     expect(screen.getByText(/R\$\s89\.500,00/)).toBeVisible();
-    expect(screen.getByRole("link", { name: "Voltar ao início" })).toHaveAttribute("href", "/inicio");
+    expect(screen.getByRole("link", { name: "Voltar" })).toHaveAttribute("href", "/inicio");
   });
 
   it("convida a publicar quando ainda não há anúncio", async () => {

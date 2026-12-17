@@ -3,6 +3,7 @@ import {
   type DesiredVehicle,
   type OnboardingData,
 } from "@/components/onboarding/onboarding-data";
+import type { MatchGroups } from "@/components/matches/matches-data";
 import { countUnreadMessages, type MockConversation } from "@/lib/mock/conversations";
 import type { MockOpportunity, MockVehicle } from "@/lib/mock/opportunities";
 
@@ -19,7 +20,7 @@ export type CompatibleOpportunity = MockOpportunity & {
 };
 
 export type DashboardStats = {
-  novosMatches: number;
+  matches: number;
   interessesRecebidos: number;
   mensagensNaoLidas: number;
 };
@@ -85,12 +86,12 @@ export function getCompatibleOpportunities(
 }
 
 export function getDashboardStats(
-  opportunities: CompatibleOpportunity[],
+  groups: Pick<MatchGroups, "matches" | "recebidos">,
   conversations: MockConversation[]
 ): DashboardStats {
   return {
-    novosMatches: opportunities.filter((item) => item.status === "novo").length,
-    interessesRecebidos: opportunities.filter((item) => item.status === "interesse_recebido").length,
+    matches: groups.matches.length,
+    interessesRecebidos: groups.recebidos.length,
     mensagensNaoLidas: countUnreadMessages(conversations),
   };
 }
