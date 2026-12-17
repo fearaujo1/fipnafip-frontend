@@ -4,7 +4,7 @@ import {
   type OnboardingData,
 } from "@/components/onboarding/onboarding-data";
 import type { MatchGroups } from "@/components/matches/matches-data";
-import { countUnreadMessages, type MockConversation } from "@/lib/mock/conversations";
+import { countUnread, type Conversation } from "@/components/messages/messages-data";
 import type { MockOpportunity, MockVehicle } from "@/lib/mock/opportunities";
 
 export type TradeDifference = {
@@ -87,11 +87,11 @@ export function getCompatibleOpportunities(
 
 export function getDashboardStats(
   groups: Pick<MatchGroups, "matches" | "recebidos">,
-  conversations: MockConversation[]
+  conversations: Pick<Conversation, "naoLidas">[]
 ): DashboardStats {
   return {
     matches: groups.matches.length,
     interessesRecebidos: groups.recebidos.length,
-    mensagensNaoLidas: countUnreadMessages(conversations),
+    mensagensNaoLidas: countUnread(conversations),
   };
 }
