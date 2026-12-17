@@ -1,6 +1,7 @@
 import type { CompatibleOpportunity } from "@/components/dashboard/dashboard-data";
 import { generateId } from "@/components/onboarding/onboarding-data";
 import type { ChatMessage } from "@/lib/mock/conversations";
+import { notifyStorageChange } from "@/lib/storage-events";
 
 /** Só texto das mensagens enviadas e se a conversa foi lida. */
 export const MESSAGES_KEY = "fipnafip:mensagens";
@@ -69,6 +70,7 @@ export function getStoredConversations(): StoredConversations {
 
 function save(conversations: StoredConversations) {
   window.localStorage.setItem(MESSAGES_KEY, JSON.stringify(conversations));
+  notifyStorageChange();
   return conversations;
 }
 
@@ -110,6 +112,7 @@ export function markAsRead(opportunityId: string) {
 
 export function clearStoredConversations() {
   window.localStorage.removeItem(MESSAGES_KEY);
+  notifyStorageChange();
 }
 
 const byDate = (a: ChatMessage, b: ChatMessage) =>
