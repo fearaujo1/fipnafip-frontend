@@ -14,13 +14,13 @@ import { ReviewStep } from "@/components/onboarding/review-step";
 import { PreferencesStep } from "@/components/onboarding/preferences-step";
 import {
   LAST_STEP,
-  STORAGE_KEY,
   brands,
   formatCurrency,
   generateId,
   getCurrencyDigits,
   getInvalidSteps,
   getStoredOnboarding,
+  saveStoredOnboarding,
   stepNames as steps,
   type OnboardingData,
 } from "@/components/onboarding/onboarding-data";
@@ -79,19 +79,15 @@ export function OnboardingForm() {
 
   const [published, setPublished] = useState(storedOnboarding.published);
 
+  // Abrir o cadastro para editar não reativa um anúncio pausado.
+  const [paused, setPaused] = useState(storedOnboarding.paused);
+
   // A pessoa abriu uma etapa pelo botão "Editar" da revisão.
   const [editingFromReview, setEditingFromReview] = useState(false);
 
   useEffect(() => {
-      window.localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({
-          currentStep,
-          published,
-          data,
-      })
-      );
-  }, [currentStep, published, data]);
+      saveStoredOnboarding({ currentStep, published, paused, data });
+  }, [currentStep, published, paused, data]);
 
   function updateField<K extends keyof OnboardingData>(field: K, value: OnboardingData[K]) {
       setData((current) => ({
@@ -1077,7 +1073,10 @@ export function OnboardingForm() {
             photoCount={photos.length}
             coverUrl={photos[0]?.previewUrl}
             published={published}
-            onPublish={() => setPublished(true)}
+            onPublish={() => {
+              setPublished(true);
+              setPaused(false);
+            }}
             onEdit={editStep}
           />
         )}

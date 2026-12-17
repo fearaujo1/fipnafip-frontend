@@ -246,6 +246,30 @@ describe("Publicação", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
+  it("abrir o cadastro não reativa um anúncio pausado", () => {
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        currentStep: 7,
+        published: true,
+        paused: true,
+        data: { ...validData, ...complete },
+      })
+    );
+    render(<OnboardingForm />);
+    expect(stored()).toMatchObject({ published: true, paused: true });
+  });
+
+  it("publicar de novo reativa um anúncio pausado", async () => {
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ currentStep: 7, published: true, paused: true, data: { ...validData, ...complete } })
+    );
+    const view = { user: userEvent.setup(), ...render(<OnboardingForm />) };
+    await publish(view);
+    expect(stored()).toMatchObject({ published: true, paused: false });
+  });
+
   it("editar um texto exige publicar de novo", async () => {
     const view = setup();
     await publish(view);

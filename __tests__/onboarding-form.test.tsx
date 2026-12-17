@@ -207,7 +207,7 @@ describe("Etapa 4", () => {
     await user.type(screen.getByLabelText("Descrição do veículo"), "!");
     const raw = window.localStorage.getItem(STORAGE_KEY)!;
     expect(raw).not.toMatch(/blob:|data:image|\.png/);
-    expect(Object.keys(stored()).sort()).toEqual(["currentStep", "data", "published"]);
+    expect(Object.keys(stored()).sort()).toEqual(["currentStep", "data", "paused", "published"]);
   });
 
   it("adiciona fotos sem usar crypto.randomUUID", async () => {
